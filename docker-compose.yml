@@ -1,0 +1,56 @@
+services:
+  redis-node-1:
+    image: redis:7-alpine
+    container_name: redis-node-1
+    network_mode: host
+    command: redis-server --port 6381 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-1:/data
+
+  redis-node-2:
+    image: redis:7-alpine
+    container_name: redis-node-2
+    network_mode: host
+    command: redis-server --port 6382 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-2:/data
+
+  redis-node-3:
+    image: redis:7-alpine
+    container_name: redis-node-3
+    network_mode: host
+    command: redis-server --port 6383 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-3:/data
+
+  redis-node-4:
+    image: redis:7-alpine
+    container_name: redis-node-4
+    network_mode: host
+    command: redis-server --port 6384 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-4:/data
+
+  redis-node-5:
+    image: redis:7-alpine
+    container_name: redis-node-5
+    network_mode: host
+    command: redis-server --port 6385 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-5:/data
+
+  redis-node-6:
+    image: redis:7-alpine
+    container_name: redis-node-6
+    network_mode: host
+    command: redis-server --port 6386 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-6:/data
+
+volumes:
+  redis-data-1:
+  redis-data-2:
+  redis-data-3:
+  redis-data-4:
+  redis-data-5:
+  redis-data-6:
